@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f6f3" />
+    <title>InkoopKompas</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Marktmonitor voor houtinkoop</p>
+          <h1>InkoopKompas</h1>
+        </div>
+        <p class="updated" id="updatedAt">Gegevens laden...</p>
+      </header>
+
+      <nav class="period-picker" aria-label="Selecteer periode">
+        <button type="button" data-period="day">Dag</button>
+        <button type="button" data-period="week">Week</button>
+        <button type="button" data-period="month" class="active">Maand</button>
+        <button type="button" data-period="year">Jaar</button>
+      </nav>
+
+      <section class="market-grid" aria-live="polite">
+        <article class="market-card" data-series="usd">
+          <header class="card-header">
+            <div>
+              <p class="card-kicker">Valutakoers</p>
+              <h2>Amerikaanse dollar</h2>
+            </div>
+            <div class="current-value">
+              <strong id="usdValue">-</strong>
+              <div><span>USD per EUR</span><em id="usdChange" class="change-pill">-</em></div>
+            </div>
+          </header>
+          <div class="chart-wrap">
+            <canvas id="usdChart" role="img" aria-label="Koersgrafiek USD ten opzichte van EUR"></canvas>
+            <p class="chart-state" id="usdState">Koersen laden...</p>
+          </div>
+          <footer>Bron: Europese Centrale Bank</footer>
+        </article>
+
+        <article class="market-card" data-series="myr">
+          <header class="card-header">
+            <div>
+              <p class="card-kicker">Valutakoers</p>
+              <h2>Maleisische ringgit</h2>
+            </div>
+            <div class="current-value">
+              <strong id="myrValue">-</strong>
+              <div><span>MYR per EUR</span><em id="myrChange" class="change-pill">-</em></div>
+            </div>
+          </header>
+          <div class="chart-wrap">
+            <canvas id="myrChart" role="img" aria-label="Koersgrafiek MYR ten opzichte van EUR"></canvas>
+            <p class="chart-state" id="myrState">Koersen laden...</p>
+          </div>
+          <footer>Bron: Europese Centrale Bank</footer>
+        </article>
+
+        <article class="market-card container-card" data-series="container">
+          <header class="card-header">
+            <div>
+              <p class="card-kicker">Vrachtindicatie</p>
+              <h2>Containerroute</h2>
+            </div>
+            <div class="current-value">
+              <strong id="containerValue">-</strong>
+              <div><span>EUR per 40 ft</span><em id="containerChange" class="change-pill">-</em></div>
+            </div>
+          </header>
+          <div class="route-controls">
+            <label>
+              <span>Vertrekhaven</span>
+              <select id="originPort">
+                <option value="MYPKG">Port Klang, Maleisie</option>
+                <option value="MYTPP">Tanjung Pelepas, Maleisie</option>
+                <option value="MYPEN">Penang, Maleisie</option>
+                <option value="SGSIN">Singapore</option>
+                <option value="CNSHA">Shanghai, China</option>
+              </select>
+            </label>
+            <span class="route-arrow" aria-hidden="true">naar</span>
+            <label>
+              <span>Aankomsthaven</span>
+              <select id="destinationPort">
+                <option value="NLRTM">Rotterdam, Nederland</option>
+                <option value="BEANR">Antwerpen, Belgie</option>
+                <option value="DEHAM">Hamburg, Duitsland</option>
+              </select>
+            </label>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="containerChart" role="img" aria-label="Containerprijs in EUR"></canvas>
+            <p class="chart-state" id="containerState">Containerindicatie laden...</p>
+          </div>
+          <footer>
+            Gratis schatting van
+            <a href="https://ship.freightos.com" target="_blank" rel="noreferrer">Freightos</a>,
+            <span id="containerRouteLabel">Port Klang naar Rotterdam</span>. Historie wordt per route
+            vanaf de eerste meting opgebouwd.
+          </footer>
+        </article>
+      </section>
+
+      <p class="page-note" id="pageNote" hidden></p>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

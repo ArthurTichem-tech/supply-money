@@ -1,0 +1,11 @@
+node_modules/
+prototype/data/container-history*.json
+outputs/
+tmpout/
+work/
+__pycache__/
+.venv/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
